@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prophet Intelligence App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="aurora"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <p class="brand-name">Prophet Intelligence</p>
+          <p class="brand-tag">Timeline Markets</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="#app">Player</a>
+        <a href="markets.html">Markets</a>
+        <a href="portfolio.html">Portfolio</a>
+      </nav>
+      <div class="header-actions">
+        <div class="balance-pill" id="balancePill" style="display: none;">
+          <span>Balance</span>
+          <strong id="balanceValue">$10,000</strong>
+        </div>
+        <button class="ghost" id="loginBtn">Login</button>
+        <a class="cta" href="index.html">Main Site</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="app-section" id="app">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">APP</p>
+            <h2>Timeline prediction markets</h2>
+          </div>
+        </div>
+        <div class="app-shell">
+          <div class="app-left" id="appLeft">
+            <div class="app-banner">
+              <h3>Weekly Challenge</h3>
+              <p>Choose markets across the week. You can trade up to three per day. Hit at least one correct market per day to qualify for the weekly multiplier.</p>
+            </div>
+            <div class="play-bar">
+              <div>
+                <p class="eyebrow">MODE</p>
+                <h3 id="playTitle">Overview</h3>
+              </div>
+              <div class="toggle-group">
+                <button class="ghost is-active" id="overviewToggle">Overview</button>
+                <button class="ghost" id="playModeBtn">Play Mode</button>
+              </div>
+            </div>
+            <div class="play-setup" id="playSetup">
+              <div class="bet-input">
+                <label for="weeklyStake">Weekly trade amount</label>
+                <input id="weeklyStake" type="number" min="1" step="1" value="1000" />
+              </div>
+              <p class="market-sub">Set your weekly trade amount to start play mode.</p>
+              <button class="primary" id="confirmWeekly">Set Trade Amount</button>
+            </div>
+            <div class="play-stage" id="playStage" aria-hidden="true">
+              <div class="play-meta">
+                <div>
+                  <p id="playDay">Monday</p>
+                  <span id="playCount">Pick 1 of 3 markets</span>
+                </div>
+                <div class="play-progress" id="playProgress"></div>
+              </div>
+              <div class="play-card" id="playCard">
+                <p class="market-tag" id="playTag">Mon • Labor</p>
+                <h3 id="playQuestion">US Jobs Report beats 200k?</h3>
+                <p class="market-sub" id="playClose">Closes Mon 08:30 AM ET</p>
+                <p class="market-odds" id="playOdds">Yes 70c · No 30c</p>
+                <div class="play-choice">
+                  <button class="bet-btn" id="playYes">Yes</button>
+                  <button class="bet-btn" id="playNo">No</button>
+                </div>
+              </div>
+              <div class="play-actions">
+                <button class="ghost" id="prevDay">Previous Day</button>
+                <button class="ghost" id="prevMarket">Previous Market</button>
+                <button class="ghost" id="nextMarket">Next Market</button>
+                <button class="ghost" id="nextDay">Next Day</button>
+              </div>
+            </div>
+            <div class="day-tabs" role="tablist" aria-label="Weekly markets">
+              <button class="day-tab is-active" data-day="mon" role="tab" aria-selected="true">Mon</button>
+              <button class="day-tab" data-day="tue" role="tab" aria-selected="false">Tue</button>
+              <button class="day-tab" data-day="wed" role="tab" aria-selected="false">Wed</button>
+              <button class="day-tab" data-day="thu" role="tab" aria-selected="false">Thu</button>
+              <button class="day-tab" data-day="fri" role="tab" aria-selected="false">Fri</button>
+              <button class="day-tab" data-day="sat" role="tab" aria-selected="false">Sat</button>
+              <button class="day-tab" data-day="sun" role="tab" aria-selected="false">Sun</button>
+            </div>
+            <div class="market-day is-active" data-day-panel="mon">
+              <div class="market-card" data-market-id="mon-1" data-odds="Yes 70c · No 30c" data-close="Mon 08:30 AM ET">
+                <div>
+                  <p class="market-tag">Mon • Labor</p>
+                  <h3>US Jobs Report beats 200k?</h3>
+                  <p class="market-sub">Consensus: 185k. Closes 30 min before release.</p>
+                  <p class="market-odds">Yes 70c · No 30c</p>
+                </div>
+                <div class="market-actions" data-market="mon-1">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="mon-2" data-odds="Yes 45c · No 55c" data-close="Mon 04:00 PM ET">
+                <div>
+                  <p class="market-tag">Mon • Rates</p>
+                  <h3>2Y yield closes above 4.6%?</h3>
+                  <p class="market-sub">Closes at NY 4:00 PM.</p>
+                  <p class="market-odds">Yes 45c · No 55c</p>
+                </div>
+                <div class="market-actions" data-market="mon-2">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="mon-3" data-odds="Yes 60c · No 40c" data-close="Mon 04:00 PM ET">
+                <div>
+                  <p class="market-tag">Mon • Equities</p>
+                  <h3>S&amp;P 500 finishes green?</h3>
+                  <p class="market-sub">Daily close market.</p>
+                  <p class="market-odds">Yes 60c · No 40c</p>
+                </div>
+                <div class="market-actions" data-market="mon-3">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+            </div>
+            <div class="market-day" data-day-panel="tue">
+              <div class="market-card" data-market-id="tue-1" data-odds="Yes 40c · No 60c" data-close="Tue 08:30 AM ET">
+                <div>
+                  <p class="market-tag">Tue • Inflation</p>
+                  <h3>Core CPI prints at or below 0.3%?</h3>
+                  <p class="market-sub">Closes 30 min before release.</p>
+                  <p class="market-odds">Yes 40c · No 60c</p>
+                </div>
+                <div class="market-actions" data-market="tue-1">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="tue-2" data-odds="Yes 52c · No 48c" data-close="Tue 04:00 PM ET">
+                <div>
+                  <p class="market-tag">Tue • Energy</p>
+                  <h3>WTI closes above $85?</h3>
+                  <p class="market-sub">Daily close market.</p>
+                  <p class="market-odds">Yes 52c · No 48c</p>
+                </div>
+                <div class="market-actions" data-market="tue-2">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="tue-3" data-odds="Yes 35c · No 65c" data-close="Tue 03:30 PM ET">
+                <div>
+                  <p class="market-tag">Tue • FX</p>
+                  <h3>USDJPY trades above 150?</h3>
+                  <p class="market-sub">Intraday high threshold.</p>
+                  <p class="market-odds">Yes 35c · No 65c</p>
+                </div>
+                <div class="market-actions" data-market="tue-3">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+            </div>
+            <div class="market-day" data-day-panel="wed">
+              <div class="market-card" data-market-id="wed-1" data-odds="Yes 58c · No 42c" data-close="Wed 07:00 AM ET">
+                <div>
+                  <p class="market-tag">Wed • Housing</p>
+                  <h3>Mortgage apps down week-over-week?</h3>
+                  <p class="market-sub">Closes 1 hour before release.</p>
+                  <p class="market-odds">Yes 58c · No 42c</p>
+                </div>
+                <div class="market-actions" data-market="wed-1">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="wed-2" data-odds="Yes 44c · No 56c" data-close="Wed 04:00 PM ET">
+                <div>
+                  <p class="market-tag">Wed • Credit</p>
+                  <h3>High-yield spreads widen?</h3>
+                  <p class="market-sub">Daily close market.</p>
+                  <p class="market-odds">Yes 44c · No 56c</p>
+                </div>
+                <div class="market-actions" data-market="wed-2">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="wed-3" data-odds="Yes 36c · No 64c" data-close="Wed 04:00 PM ET">
+                <div>
+                  <p class="market-tag">Wed • Equities</p>
+                  <h3>NASDAQ closes above 18,000?</h3>
+                  <p class="market-sub">Daily close market.</p>
+                  <p class="market-odds">Yes 36c · No 64c</p>
+                </div>
+                <div class="market-actions" data-market="wed-3">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+            </div>
+            <div class="market-day" data-day-panel="thu">
+              <div class="market-card" data-market-id="thu-1" data-odds="Yes 55c · No 45c" data-close="Thu 08:30 AM ET">
+                <div>
+                  <p class="market-tag">Thu • Labor</p>
+                  <h3>Initial jobless claims below 220k?</h3>
+                  <p class="market-sub">Closes 30 min before release.</p>
+                  <p class="market-odds">Yes 55c · No 45c</p>
+                </div>
+                <div class="market-actions" data-market="thu-1">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="thu-2" data-odds="Yes 46c · No 54c" data-close="Thu 04:00 PM ET">
+                <div>
+                  <p class="market-tag">Thu • Rates</p>
+                  <h3>10Y yield closes above 4.3%?</h3>
+                  <p class="market-sub">Daily close market.</p>
+                  <p class="market-odds">Yes 46c · No 54c</p>
+                </div>
+                <div class="market-actions" data-market="thu-2">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="thu-3" data-odds="Yes 50c · No 50c" data-close="Thu 04:00 PM ET">
+                <div>
+                  <p class="market-tag">Thu • Commodities</p>
+                  <h3>Gold closes above $2,050?</h3>
+                  <p class="market-sub">Daily close market.</p>
+                  <p class="market-odds">Yes 50c · No 50c</p>
+                </div>
+                <div class="market-actions" data-market="thu-3">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+            </div>
+            <div class="market-day" data-day-panel="fri">
+              <div class="market-card" data-market-id="fri-1" data-odds="Yes 48c · No 52c" data-close="Fri 10:00 AM ET">
+                <div>
+                  <p class="market-tag">Fri • Sentiment</p>
+                  <h3>Michigan sentiment beats 70?</h3>
+                  <p class="market-sub">Closes 30 min before release.</p>
+                  <p class="market-odds">Yes 48c · No 52c</p>
+                </div>
+                <div class="market-actions" data-market="fri-1">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="fri-2" data-odds="Yes 41c · No 59c" data-close="Fri 04:00 PM ET">
+                <div>
+                  <p class="market-tag">Fri • FX</p>
+                  <h3>EURUSD closes above 1.09?</h3>
+                  <p class="market-sub">Daily close market.</p>
+                  <p class="market-odds">Yes 41c · No 59c</p>
+                </div>
+                <div class="market-actions" data-market="fri-2">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="fri-3" data-odds="Yes 52c · No 48c" data-close="Fri 04:00 PM ET">
+                <div>
+                  <p class="market-tag">Fri • Equities</p>
+                  <h3>Russell 2000 weekly close green?</h3>
+                  <p class="market-sub">Weekly close market.</p>
+                  <p class="market-odds">Yes 52c · No 48c</p>
+                </div>
+                <div class="market-actions" data-market="fri-3">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+            </div>
+            <div class="market-day" data-day-panel="sat">
+              <div class="market-card" data-market-id="sat-1" data-odds="Yes 57c · No 43c" data-close="Sat 02:00 PM ET">
+                <div>
+                  <p class="market-tag">Sat • Crypto</p>
+                  <h3>BTC closes above $65k?</h3>
+                  <p class="market-sub">Weekend crypto close.</p>
+                  <p class="market-odds">Yes 57c · No 43c</p>
+                </div>
+                <div class="market-actions" data-market="sat-1">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="sat-2" data-odds="Yes 44c · No 56c" data-close="Sat 05:00 PM ET">
+                <div>
+                  <p class="market-tag">Sat • Global</p>
+                  <h3>Asia equity futures open higher?</h3>
+                  <p class="market-sub">Weekend session market.</p>
+                  <p class="market-odds">Yes 44c · No 56c</p>
+                </div>
+                <div class="market-actions" data-market="sat-2">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="sat-3" data-odds="Yes 49c · No 51c" data-close="Sat 08:00 PM ET">
+                <div>
+                  <p class="market-tag">Sat • FX</p>
+                  <h3>Dollar index holds above 104?</h3>
+                  <p class="market-sub">Weekend close market.</p>
+                  <p class="market-odds">Yes 49c · No 51c</p>
+                </div>
+                <div class="market-actions" data-market="sat-3">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+            </div>
+            <div class="market-day" data-day-panel="sun">
+              <div class="market-card" data-market-id="sun-1" data-odds="Yes 47c · No 53c" data-close="Sun 03:00 PM ET">
+                <div>
+                  <p class="market-tag">Sun • Macro</p>
+                  <h3>G10 rates open lower?</h3>
+                  <p class="market-sub">Pre-market global rates.</p>
+                  <p class="market-odds">Yes 47c · No 53c</p>
+                </div>
+                <div class="market-actions" data-market="sun-1">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="sun-2" data-odds="Yes 58c · No 42c" data-close="Sun 06:00 PM ET">
+                <div>
+                  <p class="market-tag">Sun • Futures</p>
+                  <h3>US equity futures open green?</h3>
+                  <p class="market-sub">Sunday night open market.</p>
+                  <p class="market-odds">Yes 58c · No 42c</p>
+                </div>
+                <div class="market-actions" data-market="sun-2">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+              <div class="market-card" data-market-id="sun-3" data-odds="Yes 38c · No 62c" data-close="Sun 09:00 PM ET">
+                <div>
+                  <p class="market-tag">Sun • Energy</p>
+                  <h3>Brent opens above $88?</h3>
+                  <p class="market-sub">Weekly open market.</p>
+                  <p class="market-odds">Yes 38c · No 62c</p>
+                </div>
+                <div class="market-actions" data-market="sun-3">
+                  <button class="bet-btn" data-choice="yes">Buy Yes</button>
+                  <button class="bet-btn" data-choice="no">Buy No</button>
+                </div>
+              </div>
+            </div>
+            <div class="submit-row">
+              <p class="submit-note" id="submitNote">Select at least one market to lock in the day.</p>
+              <button class="primary" id="submitDay">Submit day</button>
+            </div>
+          </div>
+          <aside class="app-right">
+            <div class="app-card">
+              <h3>Weekly Challenge</h3>
+              <p>Choose markets across the week. You can trade up to three per day.</p>
+              <div class="challenge-list">
+                <div>
+                  <span>Daily minimum</span>
+                  <strong>1 market</strong>
+                </div>
+                <div>
+                  <span>Daily payout</span>
+                  <strong>Win per market</strong>
+                </div>
+                <div>
+                  <span>Weekly multiplier</span>
+                  <strong>Earned by hitting at least one win each day</strong>
+                </div>
+              </div>
+              <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+            </div>
+            <div class="app-card ghost">
+              <h3>Joined mid-week?</h3>
+              <p>You can enter anytime. Your weekly multiplier eligibility starts from the day you join.</p>
+              <div class="app-progress">
+                <div>
+                  <span>Mon</span>
+                  <span class="dot"></span>
+                </div>
+                <div>
+                  <span>Tue</span>
+                  <span class="dot"></span>
+                </div>
+                <div>
+                  <span>Wed</span>
+                  <span class="dot"></span>
+                </div>
+                <div>
+                  <span>Thu</span>
+                  <span class="dot"></span>
+                </div>
+                <div>
+                  <span>Fri</span>
+                  <span class="dot"></span>
+                </div>
+                <div>
+                  <span>Sat</span>
+                  <span class="dot"></span>
+                </div>
+                <div>
+                  <span>Sun</span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="modal" id="marketModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="modalTitle">Market details</h3>
+          <button class="ghost" id="closeMarketModal">Close</button>
+        </div>
+        <p class="modal-sub" id="modalMeta">Category</p>
+        <div class="modal-info">
+          <div>
+            <span>Implied odds</span>
+            <strong id="modalOdds">Yes 50c · No 50c</strong>
+          </div>
+          <div>
+            <span>Closes</span>
+            <strong id="modalClose">Mon 08:30 AM ET</strong>
+          </div>
+        </div>
+        <p class="modal-body">Choose your side and lock in before the closing time.</p>
+        <div class="modal-actions">
+          <button class="bet-btn" data-modal-choice="yes">Buy Yes</button>
+          <button class="bet-btn" data-modal-choice="no">Buy No</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="timelineModal" aria-hidden="true">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <h3>Weekly timeline</h3>
+          <button class="ghost" id="closeTimelineModal">Close</button>
+        </div>
+        <p class="modal-sub">Your selected markets mapped across the week.</p>
+        <div class="timeline-summary">
+          <div>
+            <span>Total trade</span>
+            <strong id="totalBet">$0</strong>
+          </div>
+          <div>
+            <span>Total payout</span>
+            <strong id="totalPayout">$0</strong>
+          </div>
+          <div>
+            <span>Perfect-week bonus</span>
+            <strong id="totalBonus">$0</strong>
+          </div>
+        </div>
+        <div class="timeline-board" id="timelineBoard"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="betModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Daily trade</h3>
+          <button class="ghost" id="closeBetModal">Close</button>
+        </div>
+        <p class="modal-sub" id="betDayLabel">Set your amount for Monday.</p>
+        <div class="bet-input">
+          <label for="betAmount">Trade amount</label>
+          <input id="betAmount" type="number" min="1" step="1" value="50" />
+        </div>
+        <div class="modal-info">
+          <div>
+            <span>Suggested payout</span>
+            <strong id="betPayout">$90</strong>
+          </div>
+          <div>
+            <span>Weekly multiplier</span>
+            <strong>Active if you win at least one market per day</strong>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="primary" id="confirmBet">Confirm Trade &amp; Submit Day</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="loginModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Login</h3>
+          <button class="ghost" id="closeLogin">Close</button>
+        </div>
+        <div class="bet-input">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" type="text" placeholder="username" />
+        </div>
+        <div class="bet-input">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" placeholder="password" />
+        </div>
+        <button class="primary" id="confirmLogin">Login</button>
+      </div>
+    </div>
+
+    <div class="modal" id="topUpModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Top up account</h3>
+          <button class="ghost" id="closeTopUp">Close</button>
+        </div>
+        <p class="modal-sub">Add up to $100,000 to your demo wallet.</p>
+        <div class="bet-input">
+          <label for="topUpAmount">Top up amount</label>
+          <input id="topUpAmount" type="number" min="1" max="100000" value="10000" />
+        </div>
+        <button class="primary" id="confirmTopUp">Add funds</button>
+      </div>
+    </div>
+
+    <div class="modal" id="reviewModal" aria-hidden="true">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <h3>Review trades</h3>
+          <button class="ghost" id="closeReview">Close</button>
+        </div>
+        <p class="modal-sub">Confirm your weekly trade amount and selections.</p>
+        <div class="timeline-summary">
+          <div>
+            <span>Weekly trade amount</span>
+            <strong id="reviewAmount">$0</strong>
+          </div>
+          <div>
+            <span>Total return</span>
+            <strong id="reviewReturn">$0</strong>
+          </div>
+        </div>
+        <div class="timeline-board" id="reviewBoard"></div>
+        <div class="modal-actions">
+          <button class="ghost" id="editAmount">Change amount</button>
+          <button class="primary" id="confirmWeeklyTrade">Confirm Weekly Trades</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prophet Intelligence Markets</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="aurora"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <p class="brand-name">Prophet Intelligence</p>
+          <p class="brand-tag">Markets Feed</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="app.html">Player</a>
+        <a href="markets.html">Markets</a>
+        <a href="portfolio.html">Portfolio</a>
+      </nav>
+      <a class="cta" href="index.html">Main Site</a>
+    </header>
+
+    <main>
+      <section class="markets-feed">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FOR YOU</p>
+            <h2>Endless market scroll</h2>
+          </div>
+          <div class="feed-note">Swipe right = Trade Yes • Swipe left = Trade No</div>
+        </div>
+        <div class="toggle-group" id="viewToggles">
+          <button class="ghost is-active" id="scrollToggle">Scroll</button>
+          <button class="ghost" id="overviewToggle">Overview</button>
+        </div>
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div class="feed" id="marketFeed"></div>
+        <div class="market-grid" id="marketGrid" style="display: none;"></div>
+      </section>
+    </main>
+
+    <div class="modal" id="tradeModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="tradeTitle">Trade</h3>
+          <button class="ghost" id="closeTradeModal">Close</button>
+        </div>
+        <p class="modal-sub" id="tradeMeta">Market</p>
+        <div class="modal-info">
+          <div>
+            <span>Odds</span>
+            <strong id="tradeOdds">Yes 50c · No 50c</strong>
+          </div>
+          <div>
+            <span>Choice</span>
+            <strong id="tradeChoice">YES</strong>
+          </div>
+        </div>
+        <div class="bet-input">
+          <label for="tradeAmount">Trade amount</label>
+          <input id="tradeAmount" type="number" min="1" step="1" value="100" />
+        </div>
+        <button class="primary" id="confirmTrade">Confirm trade</button>
+      </div>
+    </div>
+
+    <script src="markets.js"></script>
+  </body>
+</html>

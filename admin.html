@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hidden Hands — Admin</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="top-bar">
+      <div class="brand">
+        <span class="sigil"></span>
+        <div>
+          <p class="brand-name">Hidden Hands</p>
+          <p class="brand-tag">admin channel</p>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a class="nav-btn" href="index.html">Main</a>
+        <button class="nav-btn">Reviews</button>
+        <button class="nav-btn">Approvals</button>
+      </nav>
+      <button class="ghost-btn">Export Log</button>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Admin Dashboard</h2>
+            <p>Review and approve new event submissions.</p>
+          </div>
+        </div>
+        <div class="admin-stats">
+          <div>
+            <span>Pending</span>
+            <strong>6</strong>
+          </div>
+          <div>
+            <span>Approved</span>
+            <strong>24</strong>
+          </div>
+          <div>
+            <span>Flagged</span>
+            <strong>2</strong>
+          </div>
+        </div>
+        <div class="admin-table">
+          <div class="admin-row admin-head">
+            <span>Event</span>
+            <span>Date</span>
+            <span>Venue</span>
+            <span>Submitter</span>
+            <span>Status</span>
+            <span>Action</span>
+          </div>
+          <div class="admin-row">
+            <span>Signal Drift</span>
+            <span>2026-02-18</span>
+            <span>Dockline</span>
+            <span>user_014</span>
+            <span class="status pending">Pending</span>
+            <span class="row-actions">
+              <button class="ghost-btn">Review</button>
+              <button class="solid-btn">Approve</button>
+            </span>
+          </div>
+          <div class="admin-row">
+            <span>Soft Echo</span>
+            <span>2026-03-02</span>
+            <span>Signal Room</span>
+            <span>shadow_9</span>
+            <span class="status pending">Pending</span>
+            <span class="row-actions">
+              <button class="ghost-btn">Review</button>
+              <button class="solid-btn">Approve</button>
+            </span>
+          </div>
+          <div class="admin-row">
+            <span>Rift Ceremony</span>
+            <span>2026-03-08</span>
+            <span>Warehouse 11</span>
+            <span>noirline</span>
+            <span class="status flagged">Flagged</span>
+            <span class="row-actions">
+              <button class="ghost-btn">Review</button>
+              <button class="solid-btn">Approve</button>
+            </span>
+          </div>
+          <div class="admin-row">
+            <span>Submerge</span>
+            <span>2026-03-22</span>
+            <span>Clifftop</span>
+            <span>anon_22</span>
+            <span class="status pending">Pending</span>
+            <span class="row-actions">
+              <button class="ghost-btn">Review</button>
+              <button class="solid-btn">Approve</button>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

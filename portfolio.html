@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prophet Intelligence Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="aurora"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <p class="brand-name">Prophet Intelligence</p>
+          <p class="brand-tag">Portfolio</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="app.html">Player</a>
+        <a href="markets.html">Markets</a>
+        <a href="portfolio.html">Portfolio</a>
+      </nav>
+      <a class="cta" href="index.html">Main Site</a>
+    </header>
+
+    <main>
+      <section class="portfolio-page">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PORTFOLIO</p>
+            <h2>Wallet &amp; weekly trades</h2>
+          </div>
+        </div>
+        <div class="portfolio-grid">
+          <div class="app-card profile-card">
+            <div class="profile-head">
+              <img class="profile-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' rx='24' fill='%232b76ff'/%3E%3Ctext x='60' y='70' font-size='46' text-anchor='middle' fill='white' font-family='Space Grotesk, sans-serif'%3EP%3C/text%3E%3C/svg%3E" alt="Profile" />
+              <div>
+                <h3 id="profileName">Trader</h3>
+                <p class="market-sub">Prophet Intelligence profile</p>
+              </div>
+            </div>
+            <canvas id="pnlChart" width="520" height="220"></canvas>
+          </div>
+          <div class="app-card">
+            <h3>Wallet</h3>
+            <div class="portfolio-metrics">
+              <div>
+                <span>Wallet balance</span>
+                <strong id="portfolioBalance">$0</strong>
+              </div>
+              <div>
+                <span>Profit &amp; loss</span>
+                <strong id="portfolioPnL">$0</strong>
+              </div>
+            </div>
+            <div class="wallet-ledger">
+              <div class="wallet-row">
+                <span class="wallet-icon" aria-hidden="true"></span>
+                <span>Profit USD</span>
+              </div>
+              <div id="walletLog"></div>
+            </div>
+          </div>
+          <div class="app-card">
+            <h3>My Week</h3>
+            <p>Selections and potential payouts.</p>
+            <div class="table-wrap">
+              <table class="trade-table">
+                <thead>
+                  <tr>
+                    <th>Day</th>
+                    <th>Market</th>
+                    <th>Choice</th>
+                    <th>Amount</th>
+                    <th>Potential</th>
+                  </tr>
+                </thead>
+                <tbody id="tradeRows"></tbody>
+              </table>
+              <p class="empty-state" id="emptyTrades">No trades yet. Place markets in the app or feed.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="portfolio.js"></script>
+  </body>
+</html>

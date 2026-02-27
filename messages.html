@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hidden Hands — Messages</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="top-bar">
+      <div class="brand">
+        <span class="sigil"></span>
+        <div>
+          <p class="brand-name">Hidden Hands</p>
+          <p class="brand-tag">secure messages</p>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a class="nav-btn" href="index.html">Home</a>
+        <button class="nav-btn locked">Messages</button>
+      </nav>
+      <div class="message-lock" id="messageLock">Locked</div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Messaging</h2>
+            <p>Search by username. Encrypted, ephemeral threads.</p>
+          </div>
+          <div class="message-search">
+            <input type="text" id="messageSearch" placeholder="Search username" />
+            <button class="ghost-btn" id="searchBtn">Search</button>
+          </div>
+        </div>
+        <div class="message-shell">
+          <aside class="thread-list" id="threadList">
+            <button class="thread active" data-user="ghostline">
+              <span>ghostline</span>
+              <p>Entry codes sent. See you at 01:30.</p>
+            </button>
+            <button class="thread" data-user="driftroom">
+              <span>driftroom</span>
+              <p>Private set list ready.</p>
+            </button>
+            <button class="thread" data-user="null">
+              <span>null</span>
+              <p>Gate change. Check map.</p>
+            </button>
+          </aside>
+          <div class="thread-view" id="threadView">
+            <div class="bubble left">Access granted. Bring no devices.</div>
+            <div class="bubble right">Understood. En route.</div>
+            <div class="bubble left">Guestlist updated. Two passes.</div>
+            <div class="composer">
+              <input type="text" id="messageInput" placeholder="Send to @username" />
+              <button class="solid-btn" id="sendBtn">Send</button>
+            </div>
+          </div>
+        </div>
+        <div class="paywall-banner" id="paywallBanner">
+          <p>Messaging is locked. Subscribe to unlock private threads.</p>
+          <a class="solid-btn" href="index.html#membership">Unlock</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="messages.js"></script>
+  </body>
+</html>

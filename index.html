@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prophet Intelligence</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="aurora"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <p class="brand-name">Prophet Intelligence</p>
+          <p class="brand-tag">Global Macro Signal Stack</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="#pulse">Daily Pulse</a>
+        <a href="#trends">Top Trends</a>
+        <a href="#research">Research Desk</a>
+        <a href="#signals">Signal Board</a>
+      </nav>
+      <a class="cta" href="app.html" target="_blank" rel="noreferrer">Launch App</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI POWERED MACRO OVERLAY</p>
+          <h1>Prophet Intelligence turns news velocity into tradable insight.</h1>
+          <p>
+            We aggregate Bloomberg, Twitter, and AI synthesis to surface the daily macro story and the
+            probability signals behind it. Every insight links directly to related prediction markets.
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade Related Markets</a>
+            <button class="ghost">How It Works</button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <h3>140+</h3>
+              <p>Sources Scanned Daily</p>
+            </div>
+            <div>
+              <h3>24h</h3>
+              <p>Trend Refresh Cycle</p>
+            </div>
+            <div>
+              <h3>6</h3>
+              <p>Macro Clusters</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-card animate-on-view">
+            <div class="panel-top">
+              <p>Macro Volatility Index</p>
+              <span class="chip">Live</span>
+            </div>
+            <h2>72.4</h2>
+            <p class="panel-sub">Risk appetite is falling as housing stress headlines accelerate.</p>
+            <div class="panel-bars">
+              <span style="--bar: 92%"></span>
+              <span style="--bar: 67%"></span>
+              <span style="--bar: 81%"></span>
+              <span style="--bar: 58%"></span>
+              <span style="--bar: 76%"></span>
+            </div>
+            <a class="panel-link" href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+          </div>
+          <div class="panel-card ghost-card animate-on-view">
+            <div class="panel-top">
+              <p>Trend Correlation</p>
+              <span class="chip neutral">Daily</span>
+            </div>
+            <div class="correlation">
+              <div>
+                <p>Inflation ↔ Rates</p>
+                <strong>0.78</strong>
+              </div>
+              <div>
+                <p>Housing ↔ Equities</p>
+                <strong>0.62</strong>
+              </div>
+              <div>
+                <p>Energy ↔ FX</p>
+                <strong>0.55</strong>
+              </div>
+            </div>
+            <a class="panel-link" href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pulse" id="pulse">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">DAILY PULSE</p>
+            <h2>Today’s macro narrative</h2>
+          </div>
+          <div class="pulse-meta">
+            <span>Updated daily at 08:00 UTC</span>
+            <span>Sources: Bloomberg • Twitter/X • AI</span>
+          </div>
+        </div>
+        <div class="pulse-grid">
+          <article class="pulse-card animate-on-view">
+            <h3>Housing Stress Alert</h3>
+            <p>Mortgage delinquencies climb in coastal metros as refinancing demand evaporates.</p>
+            <div class="pulse-tags">
+              <span>Housing</span>
+              <span>Rates</span>
+              <span>US</span>
+            </div>
+            <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+          </article>
+          <article class="pulse-card animate-on-view">
+            <h3>Inflation Expectations Rebound</h3>
+            <p>Survey-based inflation expectations tick higher; bond traders price in slower cuts.</p>
+            <div class="pulse-tags">
+              <span>Inflation</span>
+              <span>Fed</span>
+              <span>Rates</span>
+            </div>
+            <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+          </article>
+          <article class="pulse-card animate-on-view">
+            <h3>Equity Breadth Divergence</h3>
+            <p>US indices hold steady but market breadth weakens as megacaps dominate flows.</p>
+            <div class="pulse-tags">
+              <span>Equities</span>
+              <span>Risk</span>
+              <span>US</span>
+            </div>
+            <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="trends" id="trends">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">GLOBAL TOP TRENDS</p>
+            <h2>What’s moving capital today</h2>
+          </div>
+          <div class="trend-controls">
+            <button class="ghost" id="trendPrev">Prev</button>
+            <button class="ghost" id="trendNext">Next</button>
+            <button class="ghost">View full index</button>
+          </div>
+        </div>
+        <div class="trend-carousel">
+          <div class="trend-track" id="trendTrack">
+            <article class="trend-card animate-on-view">
+              <div class="trend-head">
+                <h3>US Housing Crash Narrative</h3>
+                <span class="trend-score">Heat 92</span>
+              </div>
+              <p>Listings spike alongside widening price cuts in major metros; social chatter surges.</p>
+              <div class="trend-chart" aria-hidden="true">
+                <span style="--level: 78%"></span>
+                <span style="--level: 64%"></span>
+                <span style="--level: 82%"></span>
+                <span style="--level: 58%"></span>
+                <span style="--level: 70%"></span>
+              </div>
+              <div class="trend-meta">
+                <span>Momentum: ▲ 18%</span>
+                <span>Sentiment: Negative</span>
+              </div>
+              <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+            </article>
+            <article class="trend-card animate-on-view">
+              <div class="trend-head">
+                <h3>US Inflation Print Risk</h3>
+                <span class="trend-score">Heat 84</span>
+              </div>
+              <p>Energy and shelter components push headline risk; AI read-through points higher.</p>
+              <div class="trend-chart" aria-hidden="true">
+                <span style="--level: 60%"></span>
+                <span style="--level: 76%"></span>
+                <span style="--level: 72%"></span>
+                <span style="--level: 66%"></span>
+                <span style="--level: 80%"></span>
+              </div>
+              <div class="trend-meta">
+                <span>Momentum: ▲ 11%</span>
+                <span>Sentiment: Mixed</span>
+              </div>
+              <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+            </article>
+            <article class="trend-card animate-on-view">
+              <div class="trend-head">
+                <h3>Mortgage Rate Shock</h3>
+                <span class="trend-score">Heat 79</span>
+              </div>
+              <p>Rate locks drop as 30-year averages stay elevated; affordability pressure builds.</p>
+              <div class="trend-chart" aria-hidden="true">
+                <span style="--level: 52%"></span>
+                <span style="--level: 68%"></span>
+                <span style="--level: 74%"></span>
+                <span style="--level: 62%"></span>
+                <span style="--level: 71%"></span>
+              </div>
+              <div class="trend-meta">
+                <span>Momentum: ▲ 9%</span>
+                <span>Sentiment: Negative</span>
+              </div>
+              <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+            </article>
+            <article class="trend-card animate-on-view">
+              <div class="trend-head">
+                <h3>US Stock Market Rotation</h3>
+                <span class="trend-score">Heat 73</span>
+              </div>
+              <p>Sector rotation favors defensives as liquidity tightens across credit markets.</p>
+              <div class="trend-chart" aria-hidden="true">
+                <span style="--level: 40%"></span>
+                <span style="--level: 58%"></span>
+                <span style="--level: 62%"></span>
+                <span style="--level: 54%"></span>
+                <span style="--level: 66%"></span>
+              </div>
+              <div class="trend-meta">
+                <span>Momentum: ▲ 6%</span>
+                <span>Sentiment: Cautious</span>
+              </div>
+              <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="signals" id="signals">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SIGNAL BOARD</p>
+            <h2>AI-driven probability shifts</h2>
+          </div>
+          <span class="note">Mock signals for demonstration</span>
+        </div>
+        <div class="signal-grid">
+          <article class="animate-on-view">
+            <h3>Fed hold through next meeting</h3>
+            <p>Probability drifted up after regional data cooled.</p>
+            <div class="signal-footer">
+              <span>Signal: +6.2%</span>
+              <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+            </div>
+          </article>
+          <article class="animate-on-view">
+            <h3>US GDP surprise on next print</h3>
+            <p>Nowcast models are widening as consumption outlook upgrades.</p>
+            <div class="signal-footer">
+              <span>Signal: +3.9%</span>
+              <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+            </div>
+          </article>
+          <article class="animate-on-view">
+            <h3>Housing starts dip next release</h3>
+            <p>Construction sentiment index turns lower for 4th week.</p>
+            <div class="signal-footer">
+              <span>Signal: -4.4%</span>
+              <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="research" id="research">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">RESEARCH DESK</p>
+            <h2>Daily ingestion and synthesis pipeline</h2>
+          </div>
+          <a class="ghost" href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Open Research Hub</a>
+        </div>
+        <div class="research-grid">
+          <div class="research-step animate-on-view">
+            <h3>01. Source Capture</h3>
+            <p>Bloomberg headlines, macro data calendars, and social velocity feeds.</p>
+            <span>Avg. 4,800 stories/day</span>
+          </div>
+          <div class="research-step animate-on-view">
+            <h3>02. AI Classification</h3>
+            <p>Topic clustering, sentiment scoring, and cross-market linkage.</p>
+            <span>6 macro clusters</span>
+          </div>
+          <div class="research-step animate-on-view">
+            <h3>03. Market Mapping</h3>
+            <p>Links each insight to the most liquid prediction markets.</p>
+            <span>Direct trade handoff</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-panel">
+        <div>
+          <h2>Turn macro narrative into trades.</h2>
+          <p>Prophet Intelligence is the daily lens for traders seeking edge in prediction markets.</p>
+        </div>
+        <a class="primary" href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p>Prophet Intelligence</p>
+        <span>Built for global macro traders and prediction market strategists.</span>
+      </div>
+      <div class="footer-links">
+        <a href="app.html" target="_blank" rel="noreferrer">Launch App</a>
+        <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
+      </div>
+    </footer>
+
+    <div class="modal" id="marketModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="modalTitle">Market details</h3>
+          <button class="ghost" id="closeMarketModal">Close</button>
+        </div>
+        <p class="modal-sub" id="modalMeta">Category</p>
+        <div class="modal-info">
+          <div>
+            <span>Implied odds</span>
+            <strong id="modalOdds">Yes 50% · No 50%</strong>
+          </div>
+          <div>
+            <span>Closes</span>
+            <strong id="modalClose">Mon 08:30 AM ET</strong>
+          </div>
+        </div>
+        <p class="modal-body">Choose your side and lock in before the closing time.</p>
+        <div class="modal-actions">
+          <button class="bet-btn" data-modal-choice="yes">Buy Yes</button>
+          <button class="bet-btn" data-modal-choice="no">Buy No</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="timelineModal" aria-hidden="true">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <h3>Weekly timeline</h3>
+          <button class="ghost" id="closeTimelineModal">Close</button>
+        </div>
+        <p class="modal-sub">Your selected markets mapped across the week.</p>
+        <div class="timeline-summary">
+          <div>
+            <span>Total trade</span>
+            <strong id="totalBet">$0</strong>
+          </div>
+          <div>
+            <span>Total payout</span>
+            <strong id="totalPayout">$0</strong>
+          </div>
+          <div>
+            <span>Perfect-week bonus</span>
+            <strong id="totalBonus">$0</strong>
+          </div>
+        </div>
+        <div class="timeline-board" id="timelineBoard"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="betModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+        <h3>Daily trade</h3>
+          <button class="ghost" id="closeBetModal">Close</button>
+        </div>
+        <p class="modal-sub" id="betDayLabel">Set your amount for Monday.</p>
+        <div class="bet-input">
+          <label for="betAmount">Trade amount</label>
+          <input id="betAmount" type="number" min="1" step="1" value="50" />
+        </div>
+        <div class="modal-info">
+          <div>
+            <span>Suggested payout</span>
+            <strong id="betPayout">$90</strong>
+          </div>
+          <div>
+            <span>Weekly multiplier</span>
+            <strong>Active if you win at least one market per day</strong>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="primary" id="confirmBet">Confirm Trade &amp; Submit Day</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
