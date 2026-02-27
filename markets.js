@@ -235,15 +235,27 @@ const appendBatch = () => {
     card.dataset.category = market.category;
     card.innerHTML = `
       <img src="${makeSvg(market.question, market.category)}" alt="${market.question}" />
+      <button class="feed-close" aria-label="Close">×</button>
       <div class="feed-overlay">
         <span>${market.category}</span>
         <h3>${market.question}</h3>
         <p>${market.closes}</p>
         <p>Yes ${market.oddsYes}c · No ${market.oddsNo}c</p>
       </div>
-      <div class="trade-hint">Swipe → Yes / ← No</div>
+      <div class="trade-hint center">
+        <span>No ←</span>
+        <span>Swipe</span>
+        <span>→ Yes</span>
+      </div>
     `;
     attachSwipe(card, market);
+    const closeBtn = card.querySelector(".feed-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        if (feed) feed.style.display = "none";
+        if (grid) grid.style.display = "grid";
+      });
+    }
     feed.appendChild(card);
   });
   renderIndex += slice.length;
@@ -299,6 +311,10 @@ const renderGrid = () => {
         <button class="bet-btn">Trade No</button>
       </div>
     `;
+    card.addEventListener("click", () => {
+      if (grid) grid.style.display = "none";
+      if (feed) feed.style.display = "grid";
+    });
     grid.appendChild(card);
   });
 };

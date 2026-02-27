@@ -95,6 +95,7 @@ const nextDay = document.getElementById("nextDay");
 const prevDay = document.getElementById("prevDay");
 const mobileOverview = document.getElementById("mobileOverview");
 const mobilePlay = document.getElementById("mobilePlay");
+const headerPlay = document.getElementById("headerPlay");
 
 const marketModal = document.getElementById("marketModal");
 const closeMarketModal = document.getElementById("closeMarketModal");
@@ -525,6 +526,12 @@ const exitPlayMode = () => {
 
 if (playModeBtn) {
   playModeBtn.addEventListener("click", () => {
+    enterPlayMode();
+  });
+}
+
+if (headerPlay) {
+  headerPlay.addEventListener("click", () => {
     enterPlayMode();
   });
 }

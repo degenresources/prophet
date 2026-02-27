@@ -22,6 +22,8 @@
         <a href="#app">Player</a>
         <a href="markets.html">Markets</a>
         <a href="portfolio.html">Portfolio</a>
+        <a href="markets.html" id="headerScroll">Scroll</a>
+        <button class="ghost" id="headerPlay">Play</button>
       </nav>
       <div class="header-actions">
         <div class="balance-pill" id="balancePill" style="display: none;">
@@ -29,7 +31,6 @@
           <strong id="balanceValue">$10,000</strong>
         </div>
         <button class="ghost" id="loginBtn">Login</button>
-        <a class="cta" href="index.html">Main Site</a>
       </div>
     </header>
 
@@ -46,13 +47,10 @@
           <button class="ghost" id="mobilePlay">Play</button>
           <a class="ghost" href="markets.html">Markets</a>
           <a class="ghost" href="portfolio.html">Portfolio</a>
+          <button class="ghost" id="mobileScroll">Scroll</button>
         </div>
         <div class="app-shell">
           <div class="app-left" id="appLeft">
-            <div class="app-banner">
-              <h3>Weekly Challenge</h3>
-              <p>Choose markets across the week. You can trade up to three per day. Hit at least one correct market per day to qualify for the weekly multiplier.</p>
-            </div>
             <div class="play-bar">
               <div>
                 <p class="eyebrow">MODE</p>
@@ -63,7 +61,7 @@
                 <button class="ghost" id="playModeBtn">Play Mode</button>
               </div>
             </div>
-            <div class="play-setup" id="playSetup">
+            <div class="play-setup play-fullscreen" id="playSetup">
               <div class="bet-input">
                 <label for="weeklyStake">Weekly trade amount</label>
                 <input id="weeklyStake" type="number" min="1" step="1" value="1000" />
@@ -71,7 +69,7 @@
               <p class="market-sub">Set your weekly trade amount to start play mode.</p>
               <button class="primary" id="confirmWeekly">Set Trade Amount</button>
             </div>
-            <div class="play-stage" id="playStage" aria-hidden="true">
+            <div class="play-stage play-fullscreen" id="playStage" aria-hidden="true">
               <div class="play-meta">
                 <div>
                   <p id="playDay">Monday</p>
@@ -376,61 +374,7 @@
               <button class="primary" id="submitDay">Submit day</button>
             </div>
           </div>
-          <aside class="app-right">
-            <div class="app-card">
-              <h3>Weekly Challenge</h3>
-              <p>Choose markets across the week. You can trade up to three per day.</p>
-              <div class="challenge-list">
-                <div>
-                  <span>Daily minimum</span>
-                  <strong>1 market</strong>
-                </div>
-                <div>
-                  <span>Daily payout</span>
-                  <strong>Win per market</strong>
-                </div>
-                <div>
-                  <span>Weekly multiplier</span>
-                  <strong>Earned by hitting at least one win each day</strong>
-                </div>
-              </div>
-              <a href="https://app.profitmarket.ai" target="_blank" rel="noreferrer">Trade related markets</a>
-            </div>
-            <div class="app-card ghost">
-              <h3>Joined mid-week?</h3>
-              <p>You can enter anytime. Your weekly multiplier eligibility starts from the day you join.</p>
-              <div class="app-progress">
-                <div>
-                  <span>Mon</span>
-                  <span class="dot"></span>
-                </div>
-                <div>
-                  <span>Tue</span>
-                  <span class="dot"></span>
-                </div>
-                <div>
-                  <span>Wed</span>
-                  <span class="dot"></span>
-                </div>
-                <div>
-                  <span>Thu</span>
-                  <span class="dot"></span>
-                </div>
-                <div>
-                  <span>Fri</span>
-                  <span class="dot"></span>
-                </div>
-                <div>
-                  <span>Sat</span>
-                  <span class="dot"></span>
-                </div>
-                <div>
-                  <span>Sun</span>
-                  <span class="dot"></span>
-                </div>
-              </div>
-            </div>
-          </aside>
+          <aside class="app-right"></aside>
         </div>
       </section>
 
