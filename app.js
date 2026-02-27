@@ -88,10 +88,13 @@ const playClose = document.getElementById("playClose");
 const playOdds = document.getElementById("playOdds");
 const playYes = document.getElementById("playYes");
 const playNo = document.getElementById("playNo");
+const playCard = document.getElementById("playCard");
 const nextMarket = document.getElementById("nextMarket");
 const prevMarket = document.getElementById("prevMarket");
 const nextDay = document.getElementById("nextDay");
 const prevDay = document.getElementById("prevDay");
+const mobileOverview = document.getElementById("mobileOverview");
+const mobilePlay = document.getElementById("mobilePlay");
 
 const marketModal = document.getElementById("marketModal");
 const closeMarketModal = document.getElementById("closeMarketModal");
@@ -532,6 +535,22 @@ if (overviewToggle) {
   });
 }
 
+if (mobilePlay) {
+  mobilePlay.addEventListener("click", () => {
+    enterPlayMode();
+    mobilePlay.classList.add("is-active");
+    mobileOverview?.classList.remove("is-active");
+  });
+}
+
+if (mobileOverview) {
+  mobileOverview.addEventListener("click", () => {
+    exitPlayMode();
+    mobileOverview.classList.add("is-active");
+    mobilePlay?.classList.remove("is-active");
+  });
+}
+
 if (confirmWeekly) {
   confirmWeekly.addEventListener("click", () => {
     const amount = Number(weeklyStakeInput?.value || 0);
@@ -588,6 +607,56 @@ if (playYes) {
 if (playNo) {
   playNo.addEventListener("click", () => commitPlaySelection("no"));
 }
+
+const attachPlaySwipe = () => {
+  if (!playCard) return;
+  let startX = 0;
+  let startY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let dragging = false;
+
+  const onDown = (e) => {
+    dragging = true;
+    startX = e.clientX || e.touches?.[0]?.clientX || 0;
+    startY = e.clientY || e.touches?.[0]?.clientY || 0;
+    playCard.classList.add("dragging");
+  };
+
+  const onMove = (e) => {
+    if (!dragging) return;
+    currentX = (e.clientX || e.touches?.[0]?.clientX || 0) - startX;
+    currentY = (e.clientY || e.touches?.[0]?.clientY || 0) - startY;
+    playCard.style.transform = `translate(${currentX}px, ${currentY}px)`;
+  };
+
+  const onUp = () => {
+    if (!dragging) return;
+    dragging = false;
+    playCard.classList.remove("dragging");
+    if (currentX > 80) {
+      commitPlaySelection("yes");
+    } else if (currentX < -80) {
+      commitPlaySelection("no");
+    } else if (currentY < -80) {
+      playMarketIndex += 1;
+      renderPlayCard();
+    }
+    playCard.style.transform = "translate(0, 0)";
+    currentX = 0;
+    currentY = 0;
+  };
+
+  playCard.addEventListener("pointerdown", onDown);
+  playCard.addEventListener("pointermove", onMove);
+  playCard.addEventListener("pointerup", onUp);
+  playCard.addEventListener("pointerleave", onUp);
+  playCard.addEventListener("touchstart", onDown, { passive: true });
+  playCard.addEventListener("touchmove", onMove, { passive: true });
+  playCard.addEventListener("touchend", onUp);
+};
+
+attachPlaySwipe();
 
 const canAdvanceDay = () => {
   const day = dayOrder[playDayIndex];

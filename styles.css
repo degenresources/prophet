@@ -1074,6 +1074,49 @@ button.ghost {
   display: block;
 }
 
+.dash-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.dash-card {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.dash-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  height: 70px;
+}
+
+.dash-bars span {
+  align-self: end;
+  height: var(--level);
+  background: linear-gradient(180deg, rgba(74, 169, 255, 0.8), rgba(20, 50, 92, 0.2));
+  border-radius: 10px;
+}
+
+.mobile-tabs {
+  display: none;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+}
+
+.mobile-tabs::-webkit-scrollbar {
+  display: none;
+}
+
 .feed-overlay {
   position: absolute;
   inset: 0;
@@ -1343,15 +1386,21 @@ button.ghost {
   }
 
   .site-nav {
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 6px;
+    display: none;
   }
 
   .header-actions {
     width: 100%;
     justify-content: space-between;
     flex-wrap: wrap;
+  }
+
+  .header-actions .cta {
+    display: none;
+  }
+
+  .mobile-tabs {
+    display: flex;
   }
 
   .day-tabs {
@@ -1384,6 +1433,10 @@ button.ghost {
   .market-grid,
   .portfolio-grid {
     grid-template-columns: 1fr;
+  }
+
+  .app-right .app-card.ghost {
+    display: none;
   }
 
   .trade-table th,
